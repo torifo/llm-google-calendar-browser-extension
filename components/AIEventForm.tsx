@@ -20,16 +20,18 @@ export const AIEventForm = ({
   onParse
 }: AIEventFormProps) => (
   <div style={{ display: "grid", gap: 10 }}>
-    <div
-      style={{
-        fontSize: 12,
-        color: "#92400e",
-        background: "#fef3c7",
-        padding: 10,
-        borderRadius: 8
-      }}>
-      AIで入力を使う場合は、右上の Setting から LLM API の設定を行う必要があります。
-    </div>
+    {!hasApiKey ? (
+      <div
+        style={{
+          fontSize: 12,
+          color: "#92400e",
+          background: "#fef3c7",
+          padding: 10,
+          borderRadius: 8
+        }}>
+        AIで入力を使う場合は、右上の Setting から LLM API の設定を行う必要があります。
+      </div>
+    ) : null}
     <label style={{ display: "grid", gap: 6 }}>
       <span>Provider</span>
       <select
