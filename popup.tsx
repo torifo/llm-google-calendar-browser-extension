@@ -8,6 +8,7 @@ import { createProvider } from "~lib/providers"
 import { getRuntimeConfigIssues } from "~lib/runtime-config"
 import { getAccessToken, clearToken } from "~lib/google-auth"
 import { insertEvent, listCalendars } from "~lib/google-calendar"
+import { resolveDirectoryAttendees } from "~lib/google-people"
 import { getSettings, updateSettings } from "~lib/storage"
 import {
   buildCalendarEventPayload,
@@ -22,6 +23,7 @@ import {
   type InputMode
 } from "~types/event"
 import type { LLMProviderType } from "~types/provider"
+import { ORGANIZATION_EMAIL_DOMAIN } from "~lib/config"
 
 const containerStyle: CSSProperties = {
   width: 420,
@@ -198,9 +200,25 @@ function Popup() {
     try {
       const llmProvider = createProvider(provider, apiKey, { japanAiUserId })
       const candidate = await llmProvider.parseEventText(aiInput)
-      setPreviewCandidate(candidate)
-      setManualForm(candidateToFormValues(candidate))
-      setStatusMessage("仮予定を作成しました。内容を確認してから登録してください。")
+      const resolvedAttendees =
+        accessToken && candidate.attendees && candidate.attendees.length > 0
+          ? await resolveDirectoryAttendees(accessToken, candidate.attendees, ORGANIZATION_EMAIL_DOMAIN)
+          : []
+      const nextCandidate: ParsedEventCandidate =
+        resolvedAttendees.length > 0 || candidate.attendees?.length
+          ? {
+              ...candidate,
+              attendees: resolvedAttendees.map((attendee) => attendee.email)
+            }
+          : candidate
+
+      setPreviewCandidate(nextCandidate)
+      setManualForm(candidateToFormValues(nextCandidate))
+      setStatusMessage(
+        resolvedAttendees.length > 0
+          ? `仮予定を作成しました。参加者 ${resolvedAttendees.length} 件を社内ユーザーとして反映しました。内容を確認してから登録してください。`
+          : "仮予定を作成しました。内容を確認してから登録してください。"
+      )
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : "AI 解析に失敗しました。")
     } finally {

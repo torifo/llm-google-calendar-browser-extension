@@ -1,4 +1,6 @@
 export const APP_TIME_ZONE = "Asia/Tokyo"
+export const ORGANIZATION_EMAIL_DOMAIN =
+  process.env.ORG_EMAIL_DOMAIN ?? process.env.PLASMO_PUBLIC_ORG_EMAIL_DOMAIN ?? ""
 
 export const GOOGLE_CLIENT_ID =
   process.env.PLASMO_PUBLIC_GOOGLE_CLIENT_ID ?? process.env.GOOGLE_CLIENT_ID ?? ""

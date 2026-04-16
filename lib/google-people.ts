@@ -61,3 +61,48 @@ export const searchDirectoryPeople = async (
 
   return [...unique.values()]
 }
+
+const normalizeEmailCandidate = (value: string, organizationEmailDomain?: string): string => {
+  const trimmed = value.trim().replace(/^["']|["']$/g, "")
+  const angleMatch = trimmed.match(/<([^>]+)>/)
+  const extracted = angleMatch?.[1]?.trim() ?? trimmed
+
+  if (extracted.includes("@")) {
+    return extracted.toLowerCase()
+  }
+
+  if (!organizationEmailDomain) {
+    return extracted.toLowerCase()
+  }
+
+  return `${extracted}@${organizationEmailDomain.replace(/^@/, "")}`.toLowerCase()
+}
+
+export const resolveDirectoryAttendees = async (
+  accessToken: string,
+  rawAttendees: string[],
+  organizationEmailDomain?: string
+): Promise<AttendeeOption[]> => {
+  const resolved = new Map<string, AttendeeOption>()
+
+  for (const rawAttendee of rawAttendees) {
+    const query = normalizeEmailCandidate(rawAttendee, organizationEmailDomain)
+    if (!query) {
+      continue
+    }
+
+    const candidates = await searchDirectoryPeople(accessToken, query)
+    const exactMatch =
+      candidates.find((candidate) => candidate.email.toLowerCase() === query) ??
+      candidates.find(
+        (candidate) =>
+          candidate.email.split("@")[0]?.toLowerCase() === rawAttendee.trim().toLowerCase()
+      )
+
+    if (exactMatch) {
+      resolved.set(exactMatch.email, exactMatch)
+    }
+  }
+
+  return [...resolved.values()]
+}
