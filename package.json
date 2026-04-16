@@ -1,0 +1,41 @@
+{
+  "name": "calendar-ai-helper",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Google Calendar natural language registration extension",
+  "manifest": {
+    "name": "LLM Google Calendar Extension",
+    "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArxtVXgg3DCYKazuYCqq+YDb9yuJXSm0AHQwXFX08x0S8PcynOg43lgyq2hJt5XqGVm8Fc69pCOP5brpdh18RItU3K+G8ut6HMVLMmQmzJU/cvd+/WJASxtB0Ls5I27vsRZxqrt0rA1pYwi22edQ8T2LpXwkPP3wNZjhwWPsLOD9GmLPvskKcfHGxuELaXULWU44FuQGCqro0wnuwZXdeBpfkXDv03+ysL9w3LLjmXuKz6uJmEwIIGt/dsvAkJNwVVI4OYkvuPrq5B86hpq7FBFXrvD9JmSqaLEUTkf3VaTzy/GX0eAp04DBzhhmeK7dSYLAuaMI6aHmmmHv9Be5e7wIDAQAB",
+    "permissions": ["identity", "storage"],
+    "host_permissions": [
+      "https://www.googleapis.com/*",
+      "https://people.googleapis.com/*",
+      "https://api.japan-ai.co.jp/*",
+      "https://generativelanguage.googleapis.com/*"
+    ],
+    "oauth2": {
+      "client_id": "$PLASMO_PUBLIC_GOOGLE_CLIENT_ID",
+      "scopes": [
+        "https://www.googleapis.com/auth/calendar",
+        "https://www.googleapis.com/auth/directory.readonly"
+      ]
+    }
+  },
+  "scripts": {
+    "dev": "plasmo dev",
+    "env:check": "node scripts/validate-env.mjs",
+    "build": "plasmo build",
+    "package": "plasmo package"
+  },
+  "dependencies": {
+    "plasmo": "^0.90.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.286",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.6.3"
+  }
+}

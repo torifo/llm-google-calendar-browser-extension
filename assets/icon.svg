@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Calendar AI Helper icon">
+  <rect width="128" height="128" rx="28" fill="#0f766e" />
+  <rect x="20" y="28" width="88" height="72" rx="14" fill="#f8fafc" />
+  <rect x="20" y="28" width="88" height="18" rx="14" fill="#134e4a" />
+  <circle cx="42" cy="60" r="8" fill="#0f766e" />
+  <circle cx="64" cy="60" r="8" fill="#0f766e" opacity="0.65" />
+  <circle cx="86" cy="60" r="8" fill="#0f766e" opacity="0.35" />
+  <path d="M39 86l12-12 10 10 21-23" fill="none" stroke="#0f766e" stroke-linecap="round" stroke-linejoin="round" stroke-width="8" />
+  <path d="M38 18v20M90 18v20" fill="none" stroke="#f8fafc" stroke-linecap="round" stroke-width="10" />
+</svg>
