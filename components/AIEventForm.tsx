@@ -5,6 +5,7 @@ interface AIEventFormProps {
   provider: LLMProviderType
   hasApiKey: boolean
   disabled?: boolean
+  isParsing?: boolean
   onInputChange: (value: string) => void
   onProviderChange: (provider: LLMProviderType) => void
   onParse: () => void
@@ -15,6 +16,7 @@ export const AIEventForm = ({
   provider,
   hasApiKey,
   disabled,
+  isParsing,
   onInputChange,
   onProviderChange,
   onParse
@@ -83,7 +85,7 @@ export const AIEventForm = ({
         color: "#0f172a",
         fontWeight: 700
       }}>
-      解析して仮予定を作成
+      {isParsing ? "解析中..." : "解析して仮予定を作成"}
     </button>
   </div>
 )

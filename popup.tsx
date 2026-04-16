@@ -7,7 +7,7 @@ import { ManualEventForm } from "~components/ManualEventForm"
 import { createProvider } from "~lib/providers"
 import { getRuntimeConfigIssues } from "~lib/runtime-config"
 import { getAccessToken, clearToken } from "~lib/google-auth"
-import { insertEvent, listCalendars } from "~lib/google-calendar"
+import { insertEvent, listCalendars, listConflictingEvents } from "~lib/google-calendar"
 import { resolveDirectoryAttendees } from "~lib/google-people"
 import { getSettings, updateSettings } from "~lib/storage"
 import {
@@ -17,6 +17,7 @@ import {
 } from "~lib/validation"
 import {
   DEFAULT_EVENT_FORM,
+  type ConflictEvent,
   type CalendarListItem,
   type EventFormValues,
   type ParsedEventCandidate,
@@ -56,6 +57,9 @@ function Popup() {
   const [selectedCalendarId, setSelectedCalendarId] = useState("")
   const [manualForm, setManualForm] = useState<EventFormValues>(DEFAULT_EVENT_FORM)
   const [previewCandidate, setPreviewCandidate] = useState<ParsedEventCandidate | null>(null)
+  const [conflicts, setConflicts] = useState<ConflictEvent[]>([])
+  const [conflictError, setConflictError] = useState("")
+  const [isCheckingConflicts, setIsCheckingConflicts] = useState(false)
   const [aiInput, setAiInput] = useState("")
   const [apiKeys, setApiKeys] = useState<Partial<Record<LLMProviderType, string>>>({})
   const [japanAiUserId, setJapanAiUserId] = useState("")
@@ -178,6 +182,8 @@ function Popup() {
       setStatusMessage(`予定を登録しました。${result.summary ?? values.title}`)
       setManualForm(DEFAULT_EVENT_FORM)
       setPreviewCandidate(null)
+      setConflicts([])
+      setConflictError("")
       setAiInput("")
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : "予定の登録に失敗しました。")
@@ -217,7 +223,7 @@ function Popup() {
       setStatusMessage(
         resolvedAttendees.length > 0
           ? `仮予定を作成しました。参加者 ${resolvedAttendees.length} 件を社内ユーザーとして反映しました。内容を確認してから登録してください。`
-          : "仮予定を作成しました。内容を確認してから登録してください。"
+          : "仮予定を作成しました。被っている予定を確認しながら内容を確認してください。"
       )
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : "AI 解析に失敗しました。")
@@ -241,7 +247,53 @@ function Popup() {
   const handleProviderChange = (nextProvider: LLMProviderType) => {
     setProvider(nextProvider)
     setPreviewCandidate(null)
+    setConflicts([])
+    setConflictError("")
   }
+
+  useEffect(() => {
+    if (!previewCandidate || !accessToken || !selectedCalendarId) {
+      setConflicts([])
+      setConflictError("")
+      setIsCheckingConflicts(false)
+      return
+    }
+
+    if (!manualForm.date || !manualForm.startTime || !manualForm.endTime) {
+      setConflicts([])
+      setConflictError("")
+      setIsCheckingConflicts(false)
+      return
+    }
+
+    setIsCheckingConflicts(true)
+    setConflictError("")
+
+    void (async () => {
+      try {
+        const nextConflicts = await listConflictingEvents(
+          accessToken,
+          selectedCalendarId,
+          manualForm.date,
+          manualForm.startTime,
+          manualForm.endTime
+        )
+        setConflicts(nextConflicts)
+      } catch (error) {
+        setConflicts([])
+        setConflictError(error instanceof Error ? error.message : "競合予定の確認に失敗しました。")
+      } finally {
+        setIsCheckingConflicts(false)
+      }
+    })()
+  }, [
+    accessToken,
+    manualForm.date,
+    manualForm.endTime,
+    manualForm.startTime,
+    previewCandidate,
+    selectedCalendarId
+  ])
 
   return (
     <main style={containerStyle}>
@@ -329,6 +381,7 @@ function Popup() {
               provider={provider}
               hasApiKey={hasApiKey}
               disabled={isLoading}
+              isParsing={isLoading}
               onInputChange={setAiInput}
               onProviderChange={handleProviderChange}
               onParse={() => void handleParse()}
@@ -337,6 +390,9 @@ function Popup() {
               <EventPreview
                 accessToken={accessToken}
                 candidate={previewCandidate}
+                conflicts={conflicts}
+                conflictError={conflictError}
+                isCheckingConflicts={isCheckingConflicts}
                 values={manualForm}
                 disabled={isLoading}
                 onChange={setManualForm}

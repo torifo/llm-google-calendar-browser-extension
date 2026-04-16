@@ -14,7 +14,8 @@ export const JAPAN_AI_MODEL =
 export const JAPAN_AI_USER_ID =
   process.env.JAPAN_AI_USER_ID ?? process.env.PLASMO_PUBLIC_JAPAN_AI_USER_ID ?? ""
 export const JAPAN_AI_PORTAL_URL =
-  process.env.PLASMO_PUBLIC_JAPAN_AI_PORTAL_URL ?? "https://app.japan-ai.co.jp/"
+  process.env.PLASMO_PUBLIC_JAPAN_AI_PORTAL_URL ??
+  "https://app.japan-ai.co.jp/b7d5263b-d13e-4609-a762-512cfadd58d3/api-settings/chat/api"
 export const GEMINI_BASE_URL =
   process.env.GEMINI_BASE_URL ??
   process.env.PLASMO_PUBLIC_GEMINI_BASE_URL ??

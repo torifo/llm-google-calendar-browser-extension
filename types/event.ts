@@ -48,6 +48,14 @@ export interface CalendarListItem {
   accessRole?: string
 }
 
+export interface ConflictEvent {
+  id: string
+  title: string
+  startTime: string
+  endTime: string
+  isAllDay?: boolean
+}
+
 export interface CreatedCalendarEvent {
   id: string
   htmlLink?: string
