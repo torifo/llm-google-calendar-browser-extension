@@ -15,6 +15,15 @@ interface EventPreviewProps {
 }
 
 const LOW_CONFIDENCE_THRESHOLD = 0.5
+const CONFIDENCE_LABELS: Record<string, string> = {
+  title: "タイトル",
+  date: "日付",
+  startTime: "開始時刻",
+  endTime: "終了時刻",
+  attendees: "参加者",
+  location: "場所",
+  description: "説明"
+}
 
 export const EventPreview = ({
   accessToken,
@@ -30,12 +39,17 @@ export const EventPreview = ({
   const confidenceEntries = Object.entries(candidate.confidence ?? {}).filter(
     ([, score]) => typeof score === "number" && score < LOW_CONFIDENCE_THRESHOLD
   )
+  const lowConfidenceLabels = confidenceEntries.map(([key]) => CONFIDENCE_LABELS[key] ?? key)
+  const hasAttendeeWarning = confidenceEntries.some(([key]) => key === "attendees")
 
   return (
     <div style={{ display: "grid", gap: 12 }}>
       {confidenceEntries.length > 0 ? (
-        <div style={{ background: "#fff7ed", color: "#9a3412", borderRadius: 8, padding: 10, fontSize: 12 }}>
-          要確認: {confidenceEntries.map(([key, score]) => `${key}(${score.toFixed(2)})`).join(", ")}
+        <div style={{ background: "#fff7ed", color: "#9a3412", borderRadius: 8, padding: 10, fontSize: 12, display: "grid", gap: 4 }}>
+          <div>次の項目は AI の推定精度が低いため、よく確認してください: {lowConfidenceLabels.join("、")}</div>
+          {hasAttendeeWarning ? (
+            <div>参加者情報は特によく確認し、必要があれば手動で検索して修正してください。</div>
+          ) : null}
         </div>
       ) : null}
       <div style={{ display: "grid", gap: 6, background: "#f8fafc", borderRadius: 8, padding: 10, fontSize: 12 }}>

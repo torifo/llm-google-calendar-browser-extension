@@ -66,12 +66,14 @@ export const AIEventForm = ({
         disabled={disabled}
         onChange={(event) => onInputChange(event.target.value)}
         rows={5}
-        placeholder="例: 来週火曜 15時から16時 渋谷オフィスで tanaka と打ち合わせ"
+        placeholder="例: 来週火曜 15時から16時 渋谷オフィスでakito.shojiと打ち合わせ"
         style={{ padding: "8px 10px", borderRadius: 8, border: "1px solid #cbd5e1", resize: "vertical" }}
       />
     </label>
-    <div style={{ fontSize: 12, color: "#475569" }}>
-      参加者名を含める場合は、ひらがなまたはローマ字で入力してください。AI 解析後の確認画面で参加者を検索・修正できます。
+    <div style={{ fontSize: 12, color: "#475569", display: "grid", gap: 4 }}>
+      <div>日付、開始時間、終了時間、または所要時間のいずれかを入れることを推奨します。</div>
+      <div>参加者名を含める場合は、ひらがなまたはローマ字で入力してください。確認画面で参加者を検索・修正できます。</div>
+      <div>説明に入れたい内容がある場合は、改行して入力すると整理されやすくなります。</div>
     </div>
     <button
       type="button"

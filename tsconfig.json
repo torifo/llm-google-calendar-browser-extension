@@ -27,5 +27,11 @@
     ".plasmo/index.d.ts",
     "**/*.ts",
     "**/*.tsx"
+  ],
+  "exclude": [
+    "node_modules",
+    "build",
+    ".plasmo",
+    "dist"
   ]
 }
