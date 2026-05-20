@@ -1,4 +1,5 @@
 import type { CSSProperties, ChangeEvent } from "react"
+import { useState } from "react"
 
 import { GEMINI_PORTAL_URL, JAPAN_AI_PORTAL_URL } from "~lib/config"
 import type { StoredSettings } from "~lib/storage"
@@ -31,6 +32,34 @@ export const ProviderSettings = ({
   statusMessage,
   configIssues
 }: ProviderSettingsProps) => {
+  const [autoFetching, setAutoFetching] = useState(false)
+  const [autoFetchMessage, setAutoFetchMessage] = useState("")
+
+  const handleAutoFetch = async () => {
+    setAutoFetching(true)
+    setAutoFetchMessage("")
+
+    const response = await chrome.runtime.sendMessage({ type: "fetch-japan-ai-keys" }) as {
+      status: string
+      apiKey?: string
+      userId?: string
+      message?: string
+    }
+
+    if (response.status === "ok" && response.apiKey) {
+      onChange({
+        ...settings,
+        apiKeys: { ...settings.apiKeys, "japan-ai": response.apiKey },
+        japanAiUserId: response.userId ?? settings.japanAiUserId
+      })
+      setAutoFetchMessage("APIキーとJAI User IDを自動取得しました。「設定を保存」で確定してください。")
+    } else {
+      setAutoFetchMessage(response.message ?? "自動取得に失敗しました。")
+    }
+
+    setAutoFetching(false)
+  }
+
   const updateApiKey =
     (provider: LLMProviderType) => (event: ChangeEvent<HTMLInputElement>) => {
       onChange({
@@ -103,6 +132,36 @@ export const ProviderSettings = ({
         </select>
       </label>
       <div style={{ display: "grid", gap: 12 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <button
+            type="button"
+            onClick={() => void handleAutoFetch()}
+            disabled={autoFetching}
+            style={{
+              padding: "8px 14px",
+              borderRadius: 8,
+              border: "1px solid #0f766e",
+              background: autoFetching ? "#e2e8f0" : "#f0fdfa",
+              color: "#0f766e",
+              fontWeight: 600,
+              cursor: autoFetching ? "default" : "pointer",
+              whiteSpace: "nowrap"
+            }}>
+            {autoFetching ? "取得中…" : "Japan AI から自動取得"}
+          </button>
+          <span style={{ fontSize: 12, color: "#475569" }}>
+            現在の Japan AI タブからAPIキーとUser IDを自動で読み込みます。
+          </span>
+        </div>
+        {autoFetchMessage ? (
+          <div
+            style={{
+              fontSize: 12,
+              color: autoFetchMessage.includes("失敗") ? "#991b1b" : "#166534"
+            }}>
+            {autoFetchMessage}
+          </div>
+        ) : null}
         <label style={{ display: "grid", gap: 6 }}>
           <span>JAPAN AI API Key</span>
           <input
