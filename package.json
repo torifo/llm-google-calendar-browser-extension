@@ -18,11 +18,12 @@
         "32": "../assets/icon32.png"
       }
     },
-    "permissions": ["identity", "storage"],
+    "permissions": ["identity", "storage", "tabs", "scripting"],
     "host_permissions": [
       "https://www.googleapis.com/*",
       "https://people.googleapis.com/*",
       "https://api.japan-ai.co.jp/*",
+      "https://app.japan-ai.co.jp/*",
       "https://generativelanguage.googleapis.com/*"
     ],
     "oauth2": {
