@@ -186,8 +186,8 @@ npm run package
 
 生成物:
 
-- 展開版: [build/chrome-mv3-prod](/Users/akito-shoji/dev/extension/browser/llm-google-calendar/build/chrome-mv3-prod)
-- zip: [build/chrome-mv3-prod.zip](/Users/akito-shoji/dev/extension/browser/llm-google-calendar/build/chrome-mv3-prod.zip)
+- 展開版: `build/chrome-mv3-prod`
+- zip: `build/chrome-mv3-prod.zip`
 
 ## 開発メモ
 
@@ -198,5 +198,5 @@ npm run package
 
 ## 関連ファイル
 
-- 仕様書: [docs/spec.md](/Users/akito-shoji/dev/extension/browser/llm-google-calendar/docs/spec.md)
-- 環境変数チェック: [scripts/validate-env.mjs](/Users/akito-shoji/dev/extension/browser/llm-google-calendar/scripts/validate-env.mjs)
+- 仕様書: [docs/spec.md](docs/spec.md)
+- 環境変数チェック: [scripts/validate-env.mjs](scripts/validate-env.mjs)
