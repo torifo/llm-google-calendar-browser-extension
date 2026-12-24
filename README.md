@@ -96,7 +96,8 @@ manifest では次を利用します。
 
 OAuth scopes:
 
-- `https://www.googleapis.com/auth/calendar`
+- `https://www.googleapis.com/auth/calendar.calendarlist.readonly`（登録先カレンダーの一覧）
+- `https://www.googleapis.com/auth/calendar.events`（予定の登録と、重なる予定の確認）
 - `https://www.googleapis.com/auth/directory.readonly`
 
 host permissions:
@@ -128,7 +129,7 @@ JAI のトップページの左下のアカウント → 設定 → 左下の Ch
 入力例:
 
 ```text
-来週火曜 15時から16時 渋谷オフィスで田中さんと打ち合わせ
+来週火曜 15時から16時 会議室Aで田中さんと打ち合わせ
 ```
 
 含めると解析しやすい情報:

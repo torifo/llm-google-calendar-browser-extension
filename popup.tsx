@@ -149,7 +149,15 @@ function Popup() {
   }
 
   const handleLogout = async () => {
-    await clearToken(accessToken)
+    setErrorMessage("")
+
+    try {
+      await clearToken(accessToken)
+    } catch {
+      setErrorMessage("ログアウトできませんでした。通信を確かめて、もう一度押してください。")
+      return
+    }
+
     setAccessToken("")
     setCalendars([])
     setSelectedCalendarId("")

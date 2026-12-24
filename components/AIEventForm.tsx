@@ -66,7 +66,7 @@ export const AIEventForm = ({
         disabled={disabled}
         onChange={(event) => onInputChange(event.target.value)}
         rows={5}
-        placeholder="例: 来週火曜 15時から16時 渋谷オフィスでakito.shojiと打ち合わせ"
+        placeholder="例: 来週火曜 15時から16時 会議室Aでtaro.yamadaと打ち合わせ"
         style={{ padding: "8px 10px", borderRadius: 8, border: "1px solid #cbd5e1", resize: "vertical" }}
       />
     </label>

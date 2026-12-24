@@ -45,6 +45,13 @@ export const clearToken = async (token?: string): Promise<void> => {
     return
   }
 
+  // Revoke the grant: dropping only the cached token signs the user back in silently on the next open
+  await fetch("https://oauth2.googleapis.com/revoke", {
+    method: "POST",
+    mode: "no-cors",
+    body: new URLSearchParams({ token })
+  })
+
   await new Promise<void>((resolve, reject) => {
     chrome.identity.removeCachedAuthToken({ token }, () => {
       if (chrome.runtime.lastError) {
