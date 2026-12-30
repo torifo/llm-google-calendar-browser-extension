@@ -201,3 +201,7 @@ npm run package
 
 - 仕様書: [docs/spec.md](docs/spec.md)
 - 環境変数チェック: [scripts/validate-env.mjs](scripts/validate-env.mjs)
+
+## ライセンス
+
+[MIT License](LICENSE)
